@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VendorSphere – Phase 1 Marketplace Foundation</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#catalog" class="brand" aria-label="VendorSphere Home">
+          <span class="brand-badge">VS</span>
+          <span>
+            <strong>VendorSphere</strong>
+            <small>Multi-Vendor Platform • Phase 1 Foundation</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#catalog">Catalog</a>
+          <a href="#vendors">Vendors</a>
+          <a href="#inquiry">Vendor Inquiry</a>
+          <a href="#health">API Health</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <div class="content-column">
+        <section class="hero-card" aria-labelledby="hero-title">
+          <div class="hero-badge">Phase 1: HTML5 + CSS3 + ES6+ Foundation</div>
+          <h1 id="hero-title">Multi-Vendor Business &amp; Order Management Preview</h1>
+          <p>
+            This semantic foundation page demonstrates HTML forms, tables, Flexbox/Grid, CSS hover
+            transitions, DOM updates, array methods (<code>map</code>, <code>filter</code>,
+            <code>find</code>, <code>forEach</code>), and non-sensitive UI preferences in
+            <code>localStorage</code>.
+          </p>
+          <p class="notice-banner" role="note">
+            <strong>Architecture Note:</strong> Sample items below illustrate Phase 1 client logic.
+            Database-backed products, authentication cookies, and multi-vendor checkout connect in
+            Phases 5–10. Authentication tokens are never stored in <code>localStorage</code>.
+          </p>
+        </section>
+
+        <section id="catalog" class="panel" aria-labelledby="catalog-heading">
+          <div class="section-header">
+            <div>
+              <h2 id="catalog-heading">Marketplace Catalog</h2>
+              <p id="catalog-count" class="muted-text">Showing 0 products</p>
+            </div>
+            <div class="view-controls">
+              <button type="button" id="view-grid-btn" class="btn btn-secondary active-view">
+                Grid View
+              </button>
+              <button type="button" id="view-list-btn" class="btn btn-secondary">List View</button>
+            </div>
+          </div>
+
+          <form id="filter-form" class="filter-bar" aria-label="Filter Products">
+            <div class="field-group">
+              <label for="search-input">Search Product</label>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search laptop, mouse, keyboard..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="category-select">Category</label>
+              <select id="category-select">
+                <option value="all">All Categories</option>
+                <option value="Computers">Computers</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Audio">Audio</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="vendor-select">Vendor</label>
+              <select id="vendor-select">
+                <option value="all">All Vendors</option>
+                <option value="Vendor A – Apex Tech">Vendor A – Apex Tech</option>
+                <option value="Vendor B – Sonic Gear">Vendor B – Sonic Gear</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" id="clear-filters-btn" class="btn btn-outline">
+                Clear Filters
+              </button>
+            </div>
+          </form>
+
+          <div id="product-grid" class="product-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="vendors" class="panel" aria-labelledby="vendors-heading">
+          <h2 id="vendors-heading">Sample Verified Vendor Directory</h2>
+          <p class="muted-text">
+            Demonstrating responsive HTML <code>&lt;table&gt;</code> markup with horizontal scroll
+            support from 360px upwards.
+          </p>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Vendor Store</th>
+                  <th scope="col">Primary Category</th>
+                  <th scope="col">Commission Rate</th>
+                  <th scope="col">Verification Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vendor A – Apex Tech</td>
+                  <td>Computers &amp; Peripherals</td>
+                  <td>5%</td>
+                  <td><span class="status-badge status-approved">Approved</span></td>
+                </tr>
+                <tr>
+                  <td>Vendor B – Sonic Gear</td>
+                  <td>Keyboards &amp; Audio</td>
+                  <td>5%</td>
+                  <td><span class="status-badge status-approved">Approved</span></td>
+                </tr>
+                <tr>
+                  <td>Vendor C – Campus Supplies</td>
+                  <td>Office Electronics</td>
+                  <td>5%</td>
+                  <td><span class="status-badge status-pending">Pending Review</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="inquiry" class="panel" aria-labelledby="inquiry-heading">
+          <h2 id="inquiry-heading">Vendor Onboarding Interest Form</h2>
+          <p class="muted-text">
+            Demonstrates HTML5 form controls, <code>event.preventDefault()</code>, and JavaScript
+            validation.
+          </p>
+
+          <form id="vendor-inquiry-form" class="stacked-form" novalidate>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="applicant-name">Full Name</label>
+                <input id="applicant-name" name="name" type="text" placeholder="e.g., Priya Nair" required />
+              </div>
+
+              <div class="field-group">
+                <label for="applicant-email">Business Email</label>
+                <input
+                  id="applicant-email"
+                  name="email"
+                  type="email"
+                  placeholder="e.g., priya@store.example"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="business-name">Store / Business Name</label>
+                <input
+                  id="business-name"
+                  name="businessName"
+                  type="text"
+                  placeholder="e.g., TechNest Electronics"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="business-category">Primary Category</label>
+                <select id="business-category" name="category" required>
+                  <option value="">Select a category</option>
+                  <option value="Computers">Computers</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Audio">Audio</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Validate &amp; Preview Application</button>
+            </div>
+            <p id="inquiry-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+
+      <aside class="sidebar-column" aria-label="Order Split Estimator and API Health">
+        <section class="panel sticky-panel" aria-labelledby="estimator-heading">
+          <h2 id="estimator-heading">Multi-Vendor Order Estimator</h2>
+          <p class="muted-text">
+            Add products from Vendor A &amp; Vendor B to preview how one cart splits by vendor with
+            5% platform commission.
+          </p>
+
+          <ul id="cart-items-list" class="cart-list"></ul>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Items Count</span>
+              <strong id="summary-count">0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Cart Subtotal</span>
+              <strong id="summary-subtotal">₹0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Est. Platform Commission (5%)</span>
+              <strong id="summary-commission">₹0</strong>
+            </div>
+            <div class="summary-row accent-row">
+              <span>Est. Vendor Earnings</span>
+              <strong id="summary-earnings">₹0</strong>
+            </div>
+          </div>
+
+          <div id="vendor-split-preview" class="split-preview"></div>
+
+          <button type="button" id="clear-cart-btn" class="btn btn-outline full-width">
+            Reset Preview Cart
+          </button>
+        </section>
+
+        <section id="health" class="panel" aria-labelledby="health-heading">
+          <h2 id="health-heading">Backend Health Check (Async/Await)</h2>
+          <p class="muted-text">
+            Tests live connection to <code>GET /api/v1/health</code> using <code>fetch()</code>,
+            <code>async/await</code>, and <code>try/catch</code>.
+          </p>
+          <button type="button" id="check-health-btn" class="btn btn-primary full-width">
+            Check Express Server Health
+          </button>
+          <pre id="health-output" class="code-output" aria-live="polite">Click above when server is running on port 5000.</pre>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>VendorSphere • Multi-Vendor Business &amp; Order Management Platform</p>
+        <p class="muted-text">Phase 1 Foundation (HTML5, CSS3, JavaScript ES6+)</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

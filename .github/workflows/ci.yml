@@ -1,0 +1,57 @@
+name: VendorSphere CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-and-frontend-ci:
+    runs-on: ubuntu-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+
+      - name: Install server dependencies
+        run: npm --prefix server ci
+
+      - name: Install client dependencies
+        run: npm --prefix client ci
+
+      - name: Run backend unit, security, and integration tests
+        env:
+          NODE_ENV: test
+          MONGODB_TEST_URI: mongodb://127.0.0.1:27017/vendorsphere_test
+          JWT_SECRET: ci_isolated_test_jwt_secret_key_2026
+        run: npm --prefix server test
+
+      - name: Run frontend Vitest component tests
+        run: npm --prefix client test
+
+      - name: Build frontend production bundle
+        run: npm --prefix client run build

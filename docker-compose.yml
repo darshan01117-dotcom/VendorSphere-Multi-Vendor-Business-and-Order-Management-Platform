@@ -1,0 +1,60 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: vendorsphere-mongodb
+    restart: unless-stopped
+    volumes:
+      - vendorsphere_mongo_data:/data/db
+    networks:
+      - vendorsphere_net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: vendorsphere-backend
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      CLIENT_URL: http://localhost:5173
+      API_PREFIX: /api/v1
+      MONGODB_URI: mongodb://mongodb:27017/vendorsphere
+      JWT_SECRET: ${JWT_SECRET:-change_me_in_production_at_least_32_characters_long}
+      JWT_EXPIRES_IN: 7d
+      COOKIE_NAME: vendorsphere_token
+      CSRF_COOKIE_NAME: vendorsphere_csrf
+    networks:
+      - vendorsphere_net
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5000/api/v1
+    container_name: vendorsphere-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks:
+      - vendorsphere_net
+
+volumes:
+  vendorsphere_mongo_data:
+
+networks:
+  vendorsphere_net:
+    driver: bridge

@@ -1,0 +1,26 @@
+:root {
+  --vs-navy-950: #0f172a;
+  --vs-navy-800: #1e293b;
+  --vs-blue-600: #2563eb;
+  --vs-blue-700: #1d4ed8;
+  --vs-surface: #f8fafc;
+  --vs-white: #ffffff;
+  --vs-border: #e2e8f0;
+  --vs-success: #16a34a;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

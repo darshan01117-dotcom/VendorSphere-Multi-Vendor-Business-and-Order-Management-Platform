@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 10 Lab – Two-User Socket.IO Chat</title>
+    <style>
+      body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #0f172a; }
+      .card { max-width: 600px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; }
+      .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e2e8f0; }
+      .status.connected { background: #d1fae5; color: #065f46; }
+      #messages { list-style: none; padding: 0; margin: 16px 0; max-height: 280px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+      #messages li { margin-bottom: 8px; font-size: 14px; }
+      form { display: flex; gap: 8px; flex-wrap: wrap; }
+      input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+      button { padding: 8px 14px; border: 0; border-radius: 6px; background: #1d4ed8; color: #fff; font-weight: 600; cursor: pointer; }
+      .error { color: #dc2626; font-size: 13px; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Day 10 Socket.IO Chat</h2>
+        <span id="status" class="status">Disconnected</span>
+      </div>
+      <p style="font-size:13px;color:#475569;">Open this page in two browser tabs to chat in real time.</p>
+
+      <ul id="messages"></ul>
+
+      <form id="chatForm">
+        <input id="senderInput" type="text" placeholder="Your name (e.g. Alice)" value="User" style="width:140px;" />
+        <input id="msgInput" type="text" placeholder="Type a message..." style="flex:1;" />
+        <button type="submit">Send</button>
+      </form>
+      <p id="errorText" class="error"></p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+      const statusEl = document.getElementById("status");
+      const messagesEl = document.getElementById("messages");
+      const form = document.getElementById("chatForm");
+      const senderInput = document.getElementById("senderInput");
+      const msgInput = document.getElementById("msgInput");
+      const errorText = document.getElementById("errorText");
+
+      function appendLine(text, isSystem = false) {
+        const li = document.createElement("li");
+        li.textContent = text;
+        if (isSystem) li.style.color = "#64748b";
+        messagesEl.appendChild(li);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+      socket.on("connect", () => {
+        statusEl.textContent = "Connected (" + socket.id.slice(0, 6) + ")";
+        statusEl.classList.add("connected");
+      });
+
+      socket.on("disconnect", () => {
+        statusEl.textContent = "Disconnected";
+        statusEl.classList.remove("connected");
+      });
+
+      socket.on("chat:system", (data) => appendLine("[System] " + data.message, true));
+      socket.on("chat:receive", (data) => appendLine(data.sender + ": " + data.message));
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorText.textContent = "";
+        const message = msgInput.value.trim();
+        if (!message) {
+          errorText.textContent = "Please enter a non-empty message.";
+          return;
+        }
+        socket.emit("chat:send", { sender: senderInput.value, message }, (ack) => {
+          if (ack && !ack.ok) {
+            errorText.textContent = ack.error || "Send failed.";
+          } else {
+            msgInput.value = "";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (keep templates tracked, ignore actual secrets)
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# Build & bundler outputs
+dist/
+client/dist/
+client/.vite/
+build/
+
+# Uploads (keep folder structure only)
+server/uploads/*
+!server/uploads/.gitkeep
+!server/uploads/products/
+!server/uploads/verification/
+server/uploads/products/*
+!server/uploads/products/.gitkeep
+server/uploads/verification/*
+!server/uploads/verification/.gitkeep
+
+# Testing & logs
+coverage/
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,6 @@
+# Fixed Errors and Code Changes
+
+1. **`client/src/services/category.service.js` (`HIGH`, FIXED AND VERIFIED):** Supported both `(params, signal)` and `(signal)` signatures in `getCategories`, eliminating `TypeError: signal.addEventListener is not a function` when `Home.jsx`, `Products.jsx`, `VendorProducts.jsx`, `AdminProducts.jsx`, and `AdminCategories.jsx` passed query filters. Verified via Vitest unit test in `client/src/tests/components.test.jsx`.
+2. **`client/src/services/api.js` (`MEDIUM`, FIXED AND VERIFIED):** Updated `normalizeApiError` so client-side non-Axios JS errors retain their actual error message instead of defaulting to `"Ensure the Express server is running on port 5000"`.
+3. **`server/src/server.js` (`HIGH`, FIXED AND VERIFIED):** Added `server.on("error")` handling for `EADDRINUSE` so port `5000` conflicts log an actionable PowerShell command and disconnect MongoDB/Socket.IO cleanly instead of throwing an unhandled error.
+4. **`client/src/pages/admin/AdminDashboard.jsx`, `client/src/pages/customer/CustomerCart.jsx`, `client/src/pages/public/ProductDetails.jsx` (`LOW`, FIXED AND VERIFIED):** Replaced remaining `"Phase 9"` / `"Phase 10"` UI strings with production copy; verified cleanly via `npm --prefix client run build`.
